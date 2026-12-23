@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Shortsmaker로 돌아가는 중</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Shortsmaker로 돌아가는 중입니다</h1>
+<p id="msg">잠시만 기다려 주세요.</p>
+</main>
+<script>
+// 로그인 결과를 이 PC의 쇼츠메이커(4320)로만 넘긴다. 이 페이지는 아무것도 저장하거나 다른 곳으로 보내지 않는다.
+const from = new URLSearchParams(location.search);
+const to = new URL('http://127.0.0.1:4320/oauth/meta');
+for (const k of ['code', 'state', 'error']) if (from.has(k)) to.searchParams.set(k, from.get(k));
+history.replaceState(null, '', location.pathname);
+if ((from.has('code') || from.has('error')) && from.has('state')) location.replace(to);
+else document.getElementById('msg').textContent = '이 페이지는 Shortsmaker에서 연결할 때만 쓰입니다. 창을 닫아 주세요.';
+</script>
+</body>
+</html>
